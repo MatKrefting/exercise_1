@@ -1,0 +1,72 @@
+[
+  {
+    "FirstName": "Alice",
+    "LastName": "Johnson",
+    "HiringDate": "2021-03-15",
+    "Department": "Engineering",
+    "JobTitle": "Senior Software Engineer"
+  },
+  {
+    "FirstName": "Bob",
+    "LastName": "Smith",
+    "HiringDate": "2022-06-20",
+    "Department": "Product Management",
+    "JobTitle": "Product Manager"
+  },
+  {
+    "FirstName": "Carol",
+    "LastName": "Williams",
+    "HiringDate": "2020-11-10",
+    "Department": "Engineering",
+    "JobTitle": "Full Stack Developer"
+  },
+  {
+    "FirstName": "David",
+    "LastName": "Brown",
+    "HiringDate": "2023-01-05",
+    "Department": "Sales",
+    "JobTitle": "Sales Representative"
+  },
+  {
+    "FirstName": "Emma",
+    "LastName": "Davis",
+    "HiringDate": "2021-08-22",
+    "Department": "Human Resources",
+    "JobTitle": "HR Specialist"
+  },
+  {
+    "FirstName": "Frank",
+    "LastName": "Miller",
+    "HiringDate": "2022-02-14",
+    "Department": "Engineering",
+    "JobTitle": "DevOps Engineer"
+  },
+  {
+    "FirstName": "Grace",
+    "LastName": "Wilson",
+    "HiringDate": "2023-04-18",
+    "Department": "Marketing",
+    "JobTitle": "Marketing Coordinator"
+  },
+  {
+    "FirstName": "Henry",
+    "LastName": "Moore",
+    "HiringDate": "2020-05-11",
+    "Department": "Finance",
+    "JobTitle": "Financial Analyst"
+  },
+  {
+    "FirstName": "Iris",
+    "LastName": "Taylor",
+    "HiringDate": "2022-09-30",
+    "Department": "Engineering",
+    "JobTitle": "QA Engineer"
+  },
+  {
+    "FirstName": "Jack",
+    "LastName": "Anderson",
+    "HiringDate": "2021-12-06",
+    "Department": "Operations",
+    "JobTitle": "Operations Manager"
+  }
+]

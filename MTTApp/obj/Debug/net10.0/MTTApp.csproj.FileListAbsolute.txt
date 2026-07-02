@@ -105,3 +105,4 @@
 /workspaces/exercise_1/MTTApp/obj/Debug/net10.0/MTTApp.pdb
 /workspaces/exercise_1/MTTApp/obj/Debug/net10.0/MTTApp.genruntimeconfig.cache
 /workspaces/exercise_1/MTTApp/obj/Debug/net10.0/ref/MTTApp.dll
+/workspaces/exercise_1/MTTApp/obj/Debug/net10.0/compressed/faln1ctt0z-{0}-avid6a8aqe-avid6a8aqe.gz

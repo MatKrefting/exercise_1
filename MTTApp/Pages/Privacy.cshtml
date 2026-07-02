@@ -1,8 +1,228 @@
 ﻿@page
 @model PrivacyModel
 @{
-    ViewData["Title"] = "Privacy Policy";
+    ViewData["Title"] = "Employees";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<style>
+    .employees-container {
+        padding: 2rem 0;
+    }
+
+    .employees-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        gap: 1rem;
+    }
+
+    .employees-header h1 {
+        margin: 0;
+        color: #2e2e2e;
+        font-size: 2.5rem;
+        font-weight: 600;
+    }
+
+    .employees-header i {
+        font-size: 2.5rem;
+        color: #00ff41;
+        text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    }
+
+    .employees-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, rgba(0, 255, 65, 0.1), rgba(57, 255, 89, 0.1));
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 2px solid rgba(0, 255, 65, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        border-color: rgba(0, 255, 65, 0.5);
+        box-shadow: 0 4px 12px rgba(0, 255, 65, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .stat-label {
+        color: #666;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .stat-value {
+        color: #00ff41;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .table-responsive {
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .table {
+        margin: 0;
+    }
+
+    .table thead th {
+        background: linear-gradient(135deg, #00ff41 0%, #39ff59 100%);
+        color: #2e2e2e;
+        font-weight: 600;
+        border: none;
+        padding: 1.25rem;
+        text-align: left;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .table tbody tr {
+        border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .table tbody tr:hover {
+        background-color: rgba(0, 255, 65, 0.08);
+        box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.05);
+    }
+
+    .table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .table td {
+        padding: 1.25rem;
+        vertical-align: middle;
+        color: #333;
+    }
+
+    .employee-name {
+        font-weight: 600;
+        color: #2e2e2e;
+    }
+
+    .department-badge {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        background-color: rgba(0, 255, 65, 0.15);
+        color: #00ff41;
+        font-weight: 500;
+        font-size: 0.85rem;
+        border: 1px solid rgba(0, 255, 65, 0.3);
+    }
+
+    .job-title {
+        color: #666;
+        font-size: 0.95rem;
+    }
+
+    .hiring-date {
+        color: #888;
+        font-size: 0.95rem;
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: #999;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 2rem;
+        color: #00ff41;
+    }
+</style>
+
+<div class="employees-container">
+    <div class="employees-header">
+        <i class="fas fa-people-group"></i>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+
+    <div id="stats" class="employees-stats">
+        <!-- Stats will be inserted here by JavaScript -->
+    </div>
+
+    <div class="table-responsive">
+        <table class="table mb-0" id="employeesTable">
+            <thead>
+                <tr>
+                    <th><i class="fas fa-user"></i> Name</th>
+                    <th><i class="fas fa-briefcase"></i> Job Title</th>
+                    <th><i class="fas fa-building"></i> Department</th>
+                    <th><i class="fas fa-calendar"></i> Hiring Date</th>
+                </tr>
+            </thead>
+            <tbody id="employeesBody">
+                <tr class="loading">
+                    <td colspan="4"><i class="fas fa-spinner fa-spin"></i> Loading employees...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Load and display employees data
+    fetch('/data/sampledata.json')
+        .then(response => response.json())
+        .then(employees => {
+            const tbody = document.getElementById('employeesBody');
+            const statsContainer = document.getElementById('stats');
+            
+            // Clear loading message
+            tbody.innerHTML = '';
+
+            if (employees.length === 0) {
+                tbody.innerHTML = '<tr class="no-data"><td colspan="4">No employees found.</td></tr>';
+                return;
+            }
+
+            // Display stats
+            const departments = new Set(employees.map(e => e.Department));
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-label"><i class="fas fa-users"></i> Total Employees</div>
+                    <div class="stat-value">${employees.length}</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label"><i class="fas fa-sitemap"></i> Departments</div>
+                    <div class="stat-value">${departments.size}</div>
+                </div>
+            `;
+
+            // Display employees in table
+            employees.forEach(employee => {
+                const row = document.createElement('tr');
+                const hiringDate = new Date(employee.HiringDate).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric'
+                });
+
+                row.innerHTML = `
+                    <td><span class="employee-name">${employee.FirstName} ${employee.LastName}</span></td>
+                    <td><span class="job-title">${employee.JobTitle}</span></td>
+                    <td><span class="department-badge">${employee.Department}</span></td>
+                    <td><span class="hiring-date">${hiringDate}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error('Error loading employees:', error);
+            document.getElementById('employeesBody').innerHTML = 
+                '<tr class="no-data"><td colspan="4">Error loading employee data.</td></tr>';
+        });
+</script>

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MTTApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8915e9aed213ab2d691a67ef92fd1b67034f29bd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+50c28600acf1738527c555b9fd15a8e9e957d6e4")]
 [assembly: System.Reflection.AssemblyProductAttribute("MTTApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MTTApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
