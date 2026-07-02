@@ -1,0 +1,218 @@
+/* Fluent Design System Styles with Neon Green Background */
+
+:root {
+    --fluent-primary: #00ff41;
+    --fluent-primary-dark: #00cc33;
+    --fluent-primary-light: #39ff59;
+    --fluent-secondary: #2e2e2e;
+    --fluent-border: #cccccc;
+    --fluent-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --fluent-hover-shadow: 0 4px 12px rgba(0, 255, 65, 0.3);
+}
+
+/* Body Background */
+.fluent-body {
+    background: linear-gradient(135deg, #00ff41 0%, #39ff59 100%);
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+}
+
+/* Navbar - Fluent Design */
+.fluent-navbar {
+    background: rgba(46, 46, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #00ff41;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    padding: 0.8rem 0;
+}
+
+/* Brand */
+.fluent-brand {
+    color: #00ff41 !important;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+    transition: all 0.3s ease;
+}
+
+.fluent-brand:hover {
+    color: #39ff59 !important;
+    text-shadow: 0 0 15px rgba(0, 255, 65, 0.8);
+    transform: scale(1.05);
+}
+
+/* Navigation Items */
+.fluent-nav-item {
+    margin: 0 0.5rem;
+}
+
+.fluent-nav-link {
+    color: #ffffff !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    padding: 0.5rem 1rem !important;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fluent-nav-link:hover,
+.fluent-nav-link.active {
+    color: #00ff41 !important;
+    background-color: rgba(0, 255, 65, 0.1);
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.4);
+    border-radius: 8px;
+}
+
+/* Container */
+.fluent-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    padding: 2rem;
+    margin: 2rem auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(0, 255, 65, 0.2);
+    max-width: 1200px;
+}
+
+/* Footer */
+.fluent-footer {
+    background: rgba(46, 46, 46, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 2px solid #00ff41;
+    color: #00ff41 !important;
+    margin-top: 2rem;
+    padding: 1.5rem 0 !important;
+}
+
+.fluent-footer a {
+    color: #39ff59 !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.fluent-footer a:hover {
+    color: #00ff41 !important;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.6);
+}
+
+/* Buttons - Fluent Style */
+.btn-primary {
+    background-color: #00ff41 !important;
+    border-color: #00cc33 !important;
+    color: #2e2e2e !important;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 255, 65, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: #39ff59 !important;
+    border-color: #00ff41 !important;
+    box-shadow: 0 4px 16px rgba(0, 255, 65, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Forms */
+.form-control {
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.form-control:focus {
+    border-color: #00ff41;
+    box-shadow: 0 0 0 3px rgba(0, 255, 65, 0.1), inset 0 1px 2px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+/* Cards */
+.card {
+    border: 2px solid rgba(0, 255, 65, 0.1);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(0, 255, 65, 0.3);
+    box-shadow: 0 4px 16px rgba(0, 255, 65, 0.2);
+    transform: translateY(-4px);
+}
+
+/* Tables */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background: linear-gradient(135deg, #00ff41 0%, #39ff59 100%);
+    color: #2e2e2e;
+    font-weight: 600;
+    border: none;
+    padding: 1rem;
+    text-align: left;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid rgba(0, 255, 65, 0.1);
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(0, 255, 65, 0.08);
+    box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+}
+
+/* Icons */
+i.fas {
+    margin-right: 0.25rem;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: #2e2e2e;
+    font-weight: 600;
+}
+
+/* Links */
+a {
+    color: #00ff41;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #00cc33;
+    text-decoration: underline;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .fluent-container {
+        padding: 1.5rem;
+        margin: 1rem;
+    }
+
+    .fluent-brand {
+        font-size: 1.2rem;
+    }
+
+    .fluent-nav-link {
+        padding: 0.5rem 0.75rem !important;
+        font-size: 0.95rem;
+    }
+}
